@@ -1,0 +1,46 @@
+# Real models. Paths are relative to the project root. Put your files there (see models/README.md).
+runtime:
+  providers: [CPUExecutionProvider]   # on Jetson: [TensorrtExecutionProvider, CUDAExecutionProvider, CPUExecutionProvider]
+  intra_op_threads: 0                 # 0 = ORT decides; on small boards set to the number of big cores
+  inter_op_threads: 1
+  graph_optimization: all
+  enable_mem_pattern: true
+
+detector:
+  backend: yolo_onnx                  # yolo_onnx (Python) | cpp_cli (C++ binary)
+  model_path: models/detector/yolov8n.onnx
+  labels_path: null                   # null = COCO-80; or a text file, one class per line
+  input_size: 640
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  max_detections: 100
+  output_format: auto                 # auto | yolov8 | yolov5 | nms_free
+
+vlm:
+  backend: smolvlm_onnx
+  model_dir: D:/innovation/Staff_VLM/inference_c++/models/SmolVLM-256M-Instruct   # your local files; nothing is downloaded
+  # Mixed precision measured on this project's CPU (docs/benchmarks): fp32 vision + int8 embed + q4 decoder
+  # = 5.5x faster load, 3.5x faster decode than all-fp32, same answers. Set all three to "" for full fp32.
+  variant: ""
+  vision_variant: ""
+  embed_variant: "_int8"
+  decoder_variant: "_q4"
+  max_new_tokens: 96
+  image_splitting: false
+
+agent:
+  planner: rule                       # rule | llm
+  max_steps: 12
+  max_vlm_calls: 6
+  top_k: 3
+  min_box_area_px: 576
+  crop_padding: 0.0                   # tight crops: measured cleaner captions than 0.15 on real street photos
+  retry_conf_floor: 0.10
+
+cache:
+  enabled: true
+  hash_distance: 6
+  max_entries: 256
+  refresh_every_n_frames: 30
+
+output_dir: outputs

@@ -1,0 +1,39 @@
+# Same as default.yaml but tuned for a tiny board (Raspberry Pi class / small ARM SoC).
+# Smaller/quantised VLM variant, fewer threads, tighter budgets. Re-measure on YOUR device.
+runtime:
+  providers: [CPUExecutionProvider]
+  intra_op_threads: 2
+  inter_op_threads: 1
+  graph_optimization: all
+  enable_mem_pattern: true
+
+detector:
+  backend: yolo_onnx
+  model_path: models/detector/yolov8n_int8.onnx   # produce with scripts/quantize_detector.py
+  input_size: 320                                  # only used if the ONNX input is dynamic
+  conf_threshold: 0.30
+  iou_threshold: 0.45
+
+vlm:
+  backend: smolvlm_onnx
+  model_dir: D:/innovation/Staff_VLM/inference_c++/models/SmolVLM-256M-Instruct
+  variant: ""
+  vision_variant: ""         # q4/int8/fp16 vision encoders were slower or unsupported on the CPU provider (measured)
+  embed_variant: "_int8"
+  decoder_variant: "_q4"
+  max_new_tokens: 64
+  image_splitting: false
+
+agent:
+  planner: rule
+  max_steps: 10
+  max_vlm_calls: 2
+  top_k: 2
+  time_budget_ms: 60000
+
+cache:
+  enabled: true
+  hash_distance: 6
+  refresh_every_n_frames: 60
+
+output_dir: outputs

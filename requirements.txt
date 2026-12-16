@@ -1,0 +1,12 @@
+# Already installed in the "Marigold" conda environment this project was built against.
+# For a fresh environment: pip install -r requirements.txt
+numpy>=1.24
+opencv-python>=4.8
+onnx>=1.15
+onnxruntime>=1.17        # or onnxruntime-gpu on NVIDIA Jetson/desktop
+pydantic>=2.5
+pyyaml>=6.0
+pillow>=10.0
+transformers>=4.46       # only for the VLM processor/tokenizer (Idefics3/SmolVLM); runs offline
+pytest>=7.4              # tests only
+psutil>=5.9              # optional

@@ -1,0 +1,10 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[project]
+name = "edgevlm"
+version = "0.1.0"
+description = "Agentic VLM + object detection pipeline for tiny devices (ONNX Runtime, Python + C++)"
+requires-python = ">=3.10"

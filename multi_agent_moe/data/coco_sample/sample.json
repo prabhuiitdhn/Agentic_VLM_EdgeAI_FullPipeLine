@@ -1,0 +1,1269 @@
+{
+ "source": "COCO val2017 (images, boxes, captions); colour = human-caption silver standard",
+ "label_rule": "* it is the only non-crowd instance of its class in the image (so the caption's noun refers to it),\n  * at least `min_caption_votes` captions name the SAME single colour directly before that noun (\"a red double decker bus\"),\n  * no caption names a different colour for that noun and none names two colours (\"red and white bus\": mixed objects are dropped).",
+ "n_candidates": 59,
+ "n": 59,
+ "seed": 0,
+ "by_color": {
+  "red": 11,
+  "yellow": 13,
+  "black": 5,
+  "blue": 8,
+  "green": 4,
+  "orange": 4,
+  "white": 11,
+  "purple": 2,
+  "silver": 1
+ },
+ "by_category": {
+  "airplane": 3,
+  "bicycle": 3,
+  "boat": 7,
+  "bus": 13,
+  "car": 3,
+  "motorcycle": 11,
+  "train": 9,
+  "truck": 10
+ },
+ "items": [
+  {
+   "ann_id": 159616,
+   "image_id": 513580,
+   "file_name": "000000513580.jpg",
+   "category": "airplane",
+   "bbox": [
+    128.92,
+    114.44,
+    378.02,
+    207.59
+   ],
+   "color": "red",
+   "votes": 3,
+   "captions": [
+    "A motorcycle driving by a red and white biplane.",
+    "A person on a motor bike and small red airplane.",
+    "A motorcyclist riding alongside an airplane that is just taking off.",
+    "Small red plane flying next to motorcycle rider in urban area.",
+    "A small red plane with a motorcycle riding past it"
+   ]
+  },
+  {
+   "ann_id": 158833,
+   "image_id": 187745,
+   "file_name": "000000187745.jpg",
+   "category": "airplane",
+   "bbox": [
+    207.44,
+    166.04,
+    115.29,
+    70.16
+   ],
+   "color": "yellow",
+   "votes": 2,
+   "captions": [
+    "a small yellow Cessna plane flying on a clear day",
+    "A toy plane flies through a cloudless sky. ",
+    "A small plane flying through a blue sky.",
+    "A prop plane flies in a clear sky.",
+    "A yellow airplane flying in the clear sky."
+   ]
+  },
+  {
+   "ann_id": 125183,
+   "image_id": 274687,
+   "file_name": "000000274687.jpg",
+   "category": "bicycle",
+   "bbox": [
+    2.06,
+    104.26,
+    637.94,
+    370.58
+   ],
+   "color": "black",
+   "votes": 3,
+   "captions": [
+    "A bicycle is standing next to a bed in a room.",
+    "a black bike rests against a brown bed",
+    "A black road bicycle leaning against a bed.",
+    "a black bicycle and a brown bed and a chair",
+    "A bicycle leaning against a bed in a bedroom."
+   ]
+  },
+  {
+   "ann_id": 131037,
+   "image_id": 61108,
+   "file_name": "000000061108.jpg",
+   "category": "bicycle",
+   "bbox": [
+    117.68,
+    132.13,
+    515.09,
+    346.84
+   ],
+   "color": "blue",
+   "votes": 3,
+   "captions": [
+    "A dog sits in the basket of a bicycle leaning against bleachers.",
+    "A dog sitting in a basket mounted on the front of a blue bike.",
+    "A dog waits in the basket of the bicycle.",
+    "A blue bicycle with a puppy in its basket is parked next to the bleacher steps. ",
+    "A blue bicycle with a black basket on the front of it"
+   ]
+  },
+  {
+   "ann_id": 178773,
+   "image_id": 311518,
+   "file_name": "000000311518.jpg",
+   "category": "boat",
+   "bbox": [
+    188.2,
+    202.52,
+    305.19,
+    82.33
+   ],
+   "color": "green",
+   "votes": 3,
+   "captions": [
+    "A small green boat in a pond outside an office building.",
+    "A green boat floating on top of a body of water.",
+    "a small green boa is on a lake",
+    "An old green row boat is floating out in the middle of a lake.",
+    "Row boat sitting in the middle of a lake by building"
+   ]
+  },
+  {
+   "ann_id": 176373,
+   "image_id": 400803,
+   "file_name": "000000400803.jpg",
+   "category": "boat",
+   "bbox": [
+    108.43,
+    97.87,
+    256.2,
+    303.22
+   ],
+   "color": "orange",
+   "votes": 3,
+   "captions": [
+    "A man standing on top of an orange boat on a river.",
+    "a very large orange boat floating in a lake",
+    "A man is standing on the edge of a orange boat",
+    "a boat with some people on it drive through a water way ",
+    "A big wide boat with some wires above it."
+   ]
+  },
+  {
+   "ann_id": 176246,
+   "image_id": 410612,
+   "file_name": "000000410612.jpg",
+   "category": "boat",
+   "bbox": [
+    174.13,
+    193.64,
+    125.34,
+    48.79
+   ],
+   "color": "red",
+   "votes": 3,
+   "captions": [
+    "A red boat is along the waters edge with houses on the land.",
+    "A red boat is floating near some houses.",
+    "The red boat is anchored on the shore of the lake in front of the houses.  ",
+    "A boat on a lake near some houses in an rural area",
+    "A boat passes by waterfront houses flanked by trees."
+   ]
+  },
+  {
+   "ann_id": 177580,
+   "image_id": 427649,
+   "file_name": "000000427649.jpg",
+   "category": "boat",
+   "bbox": [
+    223.14,
+    282.28,
+    63.49,
+    81.47
+   ],
+   "color": "white",
+   "votes": 2,
+   "captions": [
+    "A small white boat sits on some calm water under a snow capped mountain.",
+    "A boat on a still lake in front of a mountain",
+    "a white boat on some water and some mountains ",
+    "The boat sits in the lake below the mountain.",
+    "A lone boats sits on a lake that is adorned with mountainous reflections."
+   ]
+  },
+  {
+   "ann_id": 165136,
+   "image_id": 377723,
+   "file_name": "000000377723.jpg",
+   "category": "bus",
+   "bbox": [
+    377.14,
+    148.08,
+    233.96,
+    196.53
+   ],
+   "color": "blue",
+   "votes": 2,
+   "captions": [
+    "A blue bus picking up a load of people.",
+    "A blue bus parked in front of a tall building.",
+    "A group of people that are standing outside of a bus.",
+    "People line up to take a city bus.",
+    "group of people waiting to get onto a bus in the city"
+   ]
+  },
+  {
+   "ann_id": 165069,
+   "image_id": 2006,
+   "file_name": "000000002006.jpg",
+   "category": "bus",
+   "bbox": [
+    46.38,
+    80.9,
+    563.06,
+    345.17
+   ],
+   "color": "purple",
+   "votes": 3,
+   "captions": [
+    "a big purple bus parked in a parking spot",
+    "A purple bus can't be missed on the city streets.",
+    "a big purple public bus called south tyne",
+    "A city bus drives through a city area.",
+    "City bus driving through pedestrian saturated area near crosswalk."
+   ]
+  },
+  {
+   "ann_id": 166902,
+   "image_id": 148508,
+   "file_name": "000000148508.jpg",
+   "category": "bus",
+   "bbox": [
+    166.61,
+    117.45,
+    111.35,
+    157.15
+   ],
+   "color": "red",
+   "votes": 4,
+   "captions": [
+    "A black and white picture of a busy street, only red is in color, a red double decker bus drives down the road. ",
+    "black and white picture with a single red bus and a crowd of people lining the streets ",
+    "People standing on the sidewalk waiting for a parade to start.",
+    "A red double-decker bus travels down the road",
+    "a red double decker bus going down the road with a lot of pedestrians on the side\n"
+   ]
+  },
+  {
+   "ann_id": 166445,
+   "image_id": 311909,
+   "file_name": "000000311909.jpg",
+   "category": "bus",
+   "bbox": [
+    0.0,
+    46.81,
+    639.78,
+    401.26
+   ],
+   "color": "white",
+   "votes": 2,
+   "captions": [
+    "A public transportation bus near a curb with a bicycle rack.",
+    "The #41 bus parked at the curb waiting for passengers to board",
+    "A large bus parked by the curb ",
+    "A white bus that has a 41 Crosstown sign on the front.",
+    "A very big white bus parked by the curb."
+   ]
+  },
+  {
+   "ann_id": 168065,
+   "image_id": 387387,
+   "file_name": "000000387387.jpg",
+   "category": "bus",
+   "bbox": [
+    41.44,
+    211.76,
+    569.97,
+    167.05
+   ],
+   "color": "yellow",
+   "votes": 2,
+   "captions": [
+    "A yellow bus that is sitting in the grass.",
+    "A large yellow bus parked in some grass.",
+    "A school bus, parked in a rural area.",
+    "A school bus sitting in some overgrown grass",
+    "A bus parked in the weeds on a sunny day "
+   ]
+  },
+  {
+   "ann_id": 138210,
+   "image_id": 10363,
+   "file_name": "000000010363.jpg",
+   "category": "car",
+   "bbox": [
+    90.83,
+    27.17,
+    549.17,
+    333.83
+   ],
+   "color": "black",
+   "votes": 3,
+   "captions": [
+    "A gray cat standing on top of a black car.",
+    "A cat standing on the hood of a car.",
+    "Grey color cat standing on hood of car in garage",
+    "A gray cat on the hood of a black car",
+    "A cat sitting on the hood of a parked black car in a garage."
+   ]
+  },
+  {
+   "ann_id": 140522,
+   "image_id": 17178,
+   "file_name": "000000017178.jpg",
+   "category": "car",
+   "bbox": [
+    433.73,
+    108.19,
+    206.27,
+    318.81
+   ],
+   "color": "silver",
+   "votes": 2,
+   "captions": [
+    "Horses communing with each other on a shady street.",
+    "A few horses stand on the street next to a silver car.",
+    "a couple of horses standing in front of a car ",
+    "A silver sports car is parked beside horse droppings left by a group of horses.",
+    "horses stand around on a neighborhood street in front of a car"
+   ]
+  },
+  {
+   "ann_id": 347045,
+   "image_id": 354829,
+   "file_name": "000000354829.jpg",
+   "category": "car",
+   "bbox": [
+    81.74,
+    84.27,
+    289.89,
+    154.21
+   ],
+   "color": "white",
+   "votes": 2,
+   "captions": [
+    "A car is parked on the side of the street in the rain.",
+    "A car parked in front of a building and fire hydrant in the rain.",
+    "A car is seen through the rain soaked window. ",
+    "A white car parked on a street in the rain.",
+    "The rain is pouring on the white car on the street. "
+   ]
+  },
+  {
+   "ann_id": 1789725,
+   "image_id": 491213,
+   "file_name": "000000491213.jpg",
+   "category": "motorcycle",
+   "bbox": [
+    195.56,
+    2.37,
+    444.44,
+    471.7
+   ],
+   "color": "black",
+   "votes": 2,
+   "captions": [
+    "A motorcycle of some sort parked somewhere during the day.",
+    "A black motorcycle on street in front of a grey sports car.",
+    "A motorcycle and a vintage Mustang car parked at a curb.",
+    "A motorcycle sitting in front of a classic Ford Mustang Car.",
+    "a black motorcycle parked on the road in front of a car"
+   ]
+  },
+  {
+   "ann_id": 151275,
+   "image_id": 456394,
+   "file_name": "000000456394.jpg",
+   "category": "motorcycle",
+   "bbox": [
+    4.0,
+    0.53,
+    192.5,
+    120.0
+   ],
+   "color": "blue",
+   "votes": 4,
+   "captions": [
+    "BLUE MOTORCYCLE ON DISPLAY, SURROUNDED BY OTHER VEHICLES",
+    "A blue motorcycle is displayed in a showroom.",
+    "A motorcycle is on esplanade at the car show.",
+    "A blue motorcycle parked on display  next to other vehicles.",
+    "A show floor with a shiny blue motorcycle surrounded by bars."
+   ]
+  },
+  {
+   "ann_id": 151487,
+   "image_id": 85376,
+   "file_name": "000000085376.jpg",
+   "category": "motorcycle",
+   "bbox": [
+    14.38,
+    413.18,
+    331.47,
+    212.28
+   ],
+   "color": "green",
+   "votes": 3,
+   "captions": [
+    "A single green motorcycle Ina full parking lot",
+    "A green motorcycle is in a large parking lot.",
+    "two green and black motorcycles parked and some cars",
+    "A green sports motorcycle parked by a pole in a car lot.",
+    "A motorcycle sits in a parking lot with other cars."
+   ]
+  },
+  {
+   "ann_id": 365278,
+   "image_id": 299887,
+   "file_name": "000000299887.jpg",
+   "category": "motorcycle",
+   "bbox": [
+    5.41,
+    130.27,
+    314.59,
+    344.87
+   ],
+   "color": "red",
+   "votes": 3,
+   "captions": [
+    "A man and a woman are posing next to a red motorcycle.",
+    "A man and woman beside a red motorcycle.",
+    "a man and a woman are standing beside a red motorcycle",
+    "Man and woman sitting on the back of a motorcycle.",
+    "A man and a woman posing in front of a motorcycle.\n"
+   ]
+  },
+  {
+   "ann_id": 149535,
+   "image_id": 256192,
+   "file_name": "000000256192.jpg",
+   "category": "motorcycle",
+   "bbox": [
+    90.2,
+    68.88,
+    477.85,
+    377.98
+   ],
+   "color": "yellow",
+   "votes": 5,
+   "captions": [
+    "A yellow BMW touring motorcycle parked in the street as people look on from behind a steel rail on the sidewalk.",
+    "A yellow motorcycle is parked on a road with many bystanders",
+    "A big, yellow police motorcycle parked on a city street.",
+    "a bright yellow police motorcycle parkd in the road",
+    "A yellow police motorcycle parked on a road near a large crowd behind a barrier."
+   ]
+  },
+  {
+   "ann_id": 173283,
+   "image_id": 39670,
+   "file_name": "000000039670.jpg",
+   "category": "train",
+   "bbox": [
+    48.79,
+    101.31,
+    523.77,
+    351.57
+   ],
+   "color": "blue",
+   "votes": 2,
+   "captions": [
+    "A train traveling through rural countryside lined with trees.",
+    "a blue train going up the tracks, lots of trees around.",
+    "a train moving along a railway line in the bush",
+    "A train drives down a narrow track surrounded by trees.",
+    "A silver and blue passenger train traveling through a heavily vegetated area."
+   ]
+  },
+  {
+   "ann_id": 172729,
+   "image_id": 477623,
+   "file_name": "000000477623.jpg",
+   "category": "train",
+   "bbox": [
+    97.08,
+    75.51,
+    457.35,
+    354.87
+   ],
+   "color": "orange",
+   "votes": 2,
+   "captions": [
+    "An orange train traveling along train tracks near a train yard.",
+    "Orange train engine pulling a train in a freight yard.",
+    "A train on the tracks near a train station ",
+    "a close up of a train on a track with trees in the background",
+    "A locomotive train that has train cars attached and parked on a set of train tracks."
+   ]
+  },
+  {
+   "ann_id": 171751,
+   "image_id": 539143,
+   "file_name": "000000539143.jpg",
+   "category": "train",
+   "bbox": [
+    0.31,
+    135.19,
+    592.95,
+    227.37
+   ],
+   "color": "purple",
+   "votes": 2,
+   "captions": [
+    "A train traveling under a rusted bridge on top of tracks.",
+    "A train sits on train tracks under a bridge.",
+    "A train riding on tracks underneath a bridge.",
+    "The blue, yellow, and purple train is running down the track.",
+    "A purple train with a yellow front is under neath an over path."
+   ]
+  },
+  {
+   "ann_id": 171589,
+   "image_id": 311883,
+   "file_name": "000000311883.jpg",
+   "category": "train",
+   "bbox": [
+    55.85,
+    112.15,
+    584.15,
+    103.91
+   ],
+   "color": "yellow",
+   "votes": 2,
+   "captions": [
+    "A train moving along a track during the day.",
+    "A train passes by a road on a railroad track",
+    "Yellow train engine hauling freight cars past a level crossing. ",
+    "A large long train on a steel track.",
+    "A yellow train engine pulling train cars over road."
+   ]
+  },
+  {
+   "ann_id": 397553,
+   "image_id": 460229,
+   "file_name": "000000460229.jpg",
+   "category": "truck",
+   "bbox": [
+    227.43,
+    300.03,
+    153.75,
+    159.87
+   ],
+   "color": "blue",
+   "votes": 2,
+   "captions": [
+    "A red traffic stop sign with a blank white sign below it.",
+    "A red stop sign in front of a blue truck.",
+    "A red stop sign sitting next to a car under a traffic light.",
+    "a blue pickup truck stopped at a stop sign",
+    "There is a truck behind the stop sign. "
+   ]
+  },
+  {
+   "ann_id": 396804,
+   "image_id": 18837,
+   "file_name": "000000018837.jpg",
+   "category": "truck",
+   "bbox": [
+    24.81,
+    74.43,
+    581.39,
+    399.1
+   ],
+   "color": "green",
+   "votes": 3,
+   "captions": [
+    "A green utility truck is parked on a street while a man climbs inside.",
+    "some people sitting on top of a green truck as another man tries to get in it ",
+    "A large truck on a city street with two works sitting on top and one worker climbing in through door.",
+    "a man is sitting on top of a green truck",
+    "a truck with an open door and two people sitting on top"
+   ]
+  },
+  {
+   "ann_id": 2209341,
+   "image_id": 9769,
+   "file_name": "000000009769.jpg",
+   "category": "truck",
+   "bbox": [
+    84.55,
+    187.85,
+    379.28,
+    188.88
+   ],
+   "color": "red",
+   "votes": 2,
+   "captions": [
+    "The pick up truck is plowing the snow. ",
+    "A red pick up truck with a plow blade drives down a snowy suburban road. ",
+    "A truck with a snow plow attached to the front.",
+    "THERE IS A RED TRUCK THAT IS ON THE STREET ",
+    "The plow truck driver is talking to his neighbor."
+   ]
+  },
+  {
+   "ann_id": 1370704,
+   "image_id": 442456,
+   "file_name": "000000442456.jpg",
+   "category": "truck",
+   "bbox": [
+    204.68,
+    72.55,
+    410.16,
+    172.82
+   ],
+   "color": "white",
+   "votes": 2,
+   "captions": [
+    "A man sits on the tires of a car that rests on the ground. ",
+    "Man in red shirt and black pants standing next to white flatbed truck cab next to a set of new tires.",
+    "A man in red shirt looking at cellphone next to white truck.",
+    "A low ride pickup truck with no bed and a man sitting on the rear tire.",
+    "a man in a red shirt sitting on the tire of a broken down truck"
+   ]
+  },
+  {
+   "ann_id": 400753,
+   "image_id": 126110,
+   "file_name": "000000126110.jpg",
+   "category": "truck",
+   "bbox": [
+    0.54,
+    0.54,
+    318.74,
+    236.76
+   ],
+   "color": "yellow",
+   "votes": 3,
+   "captions": [
+    "The dog is perched on the seat of the car looking out the window",
+    "Dog sitting inside the cab of a yellow truck. ",
+    "A dog is looking out the window of a yellow truck.",
+    "A dog driving a yellow big rig truck next to a man.",
+    "A dog sits on a seat in a truck."
+   ]
+  },
+  {
+   "ann_id": 159906,
+   "image_id": 396903,
+   "file_name": "000000396903.jpg",
+   "category": "airplane",
+   "bbox": [
+    24.73,
+    276.45,
+    384.26,
+    125.78
+   ],
+   "color": "red",
+   "votes": 3,
+   "captions": [
+    "Small red propeller airplane sitting on an airport runway. ",
+    "A bright red, very small plane waits on the runway with a red BAE SYSTEMS flag hanging behind it on a building. ",
+    "A small red plane on a open road.",
+    "A red fighter plane on runway next to building.",
+    "The plane is on the runway near the building."
+   ]
+  },
+  {
+   "ann_id": 128189,
+   "image_id": 174482,
+   "file_name": "000000174482.jpg",
+   "category": "bicycle",
+   "bbox": [
+    187.74,
+    5.84,
+    310.4,
+    380.49
+   ],
+   "color": "blue",
+   "votes": 2,
+   "captions": [
+    "a blue bike parked on a side walk ",
+    "A bicycle is chained to a fixture on a city street",
+    "A blue bicycle sits on a sidewalk near a street.",
+    "A bicycle is locked up to a post",
+    "a bike sits parked next to a street "
+   ]
+  },
+  {
+   "ann_id": 178147,
+   "image_id": 472298,
+   "file_name": "000000472298.jpg",
+   "category": "boat",
+   "bbox": [
+    77.4,
+    209.59,
+    536.58,
+    58.27
+   ],
+   "color": "red",
+   "votes": 2,
+   "captions": [
+    "a man and a woman sitting on a small boat",
+    "A man and woman in a boat on a river.",
+    "A man and woman riding on top of a red boat.",
+    "Two people riding in a boat in a river",
+    "two people in a red boat on water"
+   ]
+  },
+  {
+   "ann_id": 177845,
+   "image_id": 451090,
+   "file_name": "000000451090.jpg",
+   "category": "boat",
+   "bbox": [
+    147.98,
+    116.62,
+    232.64,
+    201.05
+   ],
+   "color": "white",
+   "votes": 2,
+   "captions": [
+    "a white boat some green hills and water",
+    "A white sail boat moored in a lake near a mountain range.",
+    "A boat is floating along in the deep ocean",
+    "a landscape with water, a boat, trees and mountains",
+    "A boat floats in a bay during the day."
+   ]
+  },
+  {
+   "ann_id": 365697,
+   "image_id": 372317,
+   "file_name": "000000372317.jpg",
+   "category": "bus",
+   "bbox": [
+    34.62,
+    79.83,
+    549.19,
+    185.63
+   ],
+   "color": "red",
+   "votes": 2,
+   "captions": [
+    "A vintage red tour bus parked on the side of the street.",
+    "an image of a tour bus that is parked on the street",
+    "The tour bus is parked beside the curb of a building.",
+    "A bus that is parked along side a curb",
+    "A red bus driving down a street next to a tall building."
+   ]
+  },
+  {
+   "ann_id": 167628,
+   "image_id": 201934,
+   "file_name": "000000201934.jpg",
+   "category": "bus",
+   "bbox": [
+    0.84,
+    58.7,
+    261.83,
+    239.02
+   ],
+   "color": "white",
+   "votes": 2,
+   "captions": [
+    "A white bus parked next to a sidewalk near a fence.",
+    "A white bus stopped alongside a sidewalk in the street.",
+    "A line of vehicles parked on the side of the road.",
+    "An old school bus painted white with curtained windows parked under a freeway",
+    "Bus stopped at the side of the road."
+   ]
+  },
+  {
+   "ann_id": 162917,
+   "image_id": 179265,
+   "file_name": "000000179265.jpg",
+   "category": "bus",
+   "bbox": [
+    286.23,
+    150.3,
+    152.21,
+    110.09
+   ],
+   "color": "yellow",
+   "votes": 5,
+   "captions": [
+    "A yellow bus with tinted windows driving uphill down a street.",
+    "A yellow bus picking up riders on a city street.",
+    "A yellow bus waiting at bus stop near some benches.",
+    "A bright yellow bus stops to take on passengers.",
+    "A yellow bus parks near the median of a street."
+   ]
+  },
+  {
+   "ann_id": 148486,
+   "image_id": 179765,
+   "file_name": "000000179765.jpg",
+   "category": "motorcycle",
+   "bbox": [
+    94.19,
+    6.59,
+    510.17,
+    381.49
+   ],
+   "color": "black",
+   "votes": 2,
+   "captions": [
+    "A black Honda motorcycle parked in front of a garage.",
+    "A Honda motorcycle parked in a grass driveway",
+    "A black Honda motorcycle with a dark burgundy seat.",
+    "Ma motorcycle parked on the gravel in front of a garage",
+    "A motorcycle with its brake extended standing outside"
+   ]
+  },
+  {
+   "ann_id": 150977,
+   "image_id": 343934,
+   "file_name": "000000343934.jpg",
+   "category": "motorcycle",
+   "bbox": [
+    175.14,
+    175.68,
+    321.08,
+    240.0
+   ],
+   "color": "blue",
+   "votes": 4,
+   "captions": [
+    "A blue motorcycle is parked in a corner covered in graffiti.",
+    "Blue motorcycle parked in small area with wall marked with lots of graffiti.",
+    "A motorcycle is displayed in an entryway which is covered in graffiti.\n",
+    "a blue motorcycle sitting beside a wall covered with tagging",
+    "A parked blue motorcycle sitting in the corner "
+   ]
+  },
+  {
+   "ann_id": 365370,
+   "image_id": 291791,
+   "file_name": "000000291791.jpg",
+   "category": "motorcycle",
+   "bbox": [
+    13.46,
+    20.18,
+    574.13,
+    457.51
+   ],
+   "color": "green",
+   "votes": 2,
+   "captions": [
+    "A green motorcycle parked on top of a green lawn.",
+    "two people standing near a motorcycle on the grass",
+    "A World War Military Motocycle on display at an event.",
+    "A vintage army motorcycle is shown on display.",
+    "A group of people look at the dark green motorcycle parked on the grass."
+   ]
+  },
+  {
+   "ann_id": 150131,
+   "image_id": 394199,
+   "file_name": "000000394199.jpg",
+   "category": "motorcycle",
+   "bbox": [
+    52.85,
+    124.04,
+    320.36,
+    355.96
+   ],
+   "color": "red",
+   "votes": 3,
+   "captions": [
+    "A woman sitting on top of a red motorcycle.",
+    "A woman takes a selfie in her backyard on a moped.",
+    "A woman with glasses and a red bandana around her neck, smiling next to a red motorcycle. ",
+    "A woman is posing next to a red motorcycle.",
+    "a woman on her bike in her yard"
+   ]
+  },
+  {
+   "ann_id": 148844,
+   "image_id": 553776,
+   "file_name": "000000553776.jpg",
+   "category": "motorcycle",
+   "bbox": [
+    186.81,
+    200.0,
+    380.21,
+    282.41
+   ],
+   "color": "yellow",
+   "votes": 3,
+   "captions": [
+    "A man rides a large motorcycle on a freeway.",
+    "A man riding a motorcycle in overcast weather",
+    "A man rides a yellow motorcycle down a street.",
+    "A photo taken from a vehicle at a man on a yellow motorcycle.",
+    "Man with yellow helmet riding a yellow motorcycle"
+   ]
+  },
+  {
+   "ann_id": 174719,
+   "image_id": 565778,
+   "file_name": "000000565778.jpg",
+   "category": "train",
+   "bbox": [
+    159.1,
+    132.13,
+    345.17,
+    215.74
+   ],
+   "color": "blue",
+   "votes": 3,
+   "captions": [
+    "A train going back to its coarse filled with people.",
+    "A blue commuter train traveling towards a train tunnel.",
+    "Blue train car sitting on a train track near tunnel.",
+    "A train with people inside is about to go into a tunnel.",
+    "A blue train on some train tracks about to go under a bridge"
+   ]
+  },
+  {
+   "ann_id": 169835,
+   "image_id": 440508,
+   "file_name": "000000440508.jpg",
+   "category": "train",
+   "bbox": [
+    209.62,
+    155.31,
+    312.52,
+    251.54
+   ],
+   "color": "orange",
+   "votes": 5,
+   "captions": [
+    "A long orange train traveling through a rural green countryside.",
+    "An orange train is on the track with many cars behind it.",
+    "Multiple orange train engines on tracks with trees on each side.",
+    "Orange train on tracks in the country side.",
+    "A long orange train is going between trees."
+   ]
+  },
+  {
+   "ann_id": 169914,
+   "image_id": 66135,
+   "file_name": "000000066135.jpg",
+   "category": "train",
+   "bbox": [
+    7.69,
+    36.65,
+    492.31,
+    315.17
+   ],
+   "color": "yellow",
+   "votes": 3,
+   "captions": [
+    "An old yellow train is waiting at the station.",
+    "A train comes to a stop on the tracks next to the sidewalk.",
+    "a yellow train parked on the track next to a platform",
+    "A train at the station with no passengers around.",
+    "a long yellow train that is on a train track"
+   ]
+  },
+  {
+   "ann_id": 396434,
+   "image_id": 41633,
+   "file_name": "000000041633.jpg",
+   "category": "truck",
+   "bbox": [
+    8.33,
+    173.79,
+    563.36,
+    250.14
+   ],
+   "color": "red",
+   "votes": 4,
+   "captions": [
+    "A burgundy low-rider show-quality, hot rod Chevy truck.",
+    "An old model red Chevrolet truck is on the pavement.",
+    "A classic red truck is parked in the lot.",
+    "A very bright and shinny refurbished red truck.",
+    "A vintage red truck parked in a parking lot under a blue sky."
+   ]
+  },
+  {
+   "ann_id": 400850,
+   "image_id": 519039,
+   "file_name": "000000519039.jpg",
+   "category": "truck",
+   "bbox": [
+    171.17,
+    109.64,
+    160.59,
+    100.38
+   ],
+   "color": "white",
+   "votes": 2,
+   "captions": [
+    "A white dump truck is going around a corner.",
+    "A white service truck passes a neighborhood intersection.",
+    "a big truck going around a  curb ",
+    "A truck drives in the middle of a neighborhood road.",
+    "A garbage truck on a residential street with navigational icons in the corner"
+   ]
+  },
+  {
+   "ann_id": 395030,
+   "image_id": 377946,
+   "file_name": "000000377946.jpg",
+   "category": "truck",
+   "bbox": [
+    88.07,
+    53.45,
+    367.61,
+    337.93
+   ],
+   "color": "yellow",
+   "votes": 3,
+   "captions": [
+    "A yellow food truck parked close to a car",
+    "Yellow box truck parked on busy street in city.",
+    "a yellow food truck parked on the side of a city street",
+    "Catering truck parked tightly between cars on a city street.",
+    "A food tuck parallel parked along a street."
+   ]
+  },
+  {
+   "ann_id": 175260,
+   "image_id": 543300,
+   "file_name": "000000543300.jpg",
+   "category": "boat",
+   "bbox": [
+    23.73,
+    265.17,
+    569.53,
+    128.36
+   ],
+   "color": "white",
+   "votes": 2,
+   "captions": [
+    "A boat sits on the side of the dock.",
+    "A large white boat in the open water.",
+    "A white double decker boat n water next to buildings.",
+    "A large cruise ship is traveling on the ocean. ",
+    "A Port River Dolphin Cruise ship sits in the water."
+   ]
+  },
+  {
+   "ann_id": 165690,
+   "image_id": 284725,
+   "file_name": "000000284725.jpg",
+   "category": "bus",
+   "bbox": [
+    68.01,
+    134.89,
+    433.41,
+    174.77
+   ],
+   "color": "red",
+   "votes": 3,
+   "captions": [
+    "a public transit bus on a city street",
+    "A red bus parked on a street with another vehicle parked nearby.",
+    "A red bus sitting on the side of a road.",
+    "Red bus parked on street near stone steps.",
+    "A bus in China is parked along a curb. "
+   ]
+  },
+  {
+   "ann_id": 163490,
+   "image_id": 497867,
+   "file_name": "000000497867.jpg",
+   "category": "bus",
+   "bbox": [
+    54.89,
+    66.42,
+    534.73,
+    264.91
+   ],
+   "color": "white",
+   "votes": 2,
+   "captions": [
+    "A hybrid diesel-electric commuter bus on the street in England",
+    "A white Ecohopper bus driving down a street.",
+    "An eco-friendly bus driving through a city intersection.",
+    "a bus full of people drives down a city street",
+    "A white bus turns a corner on a city street."
+   ]
+  },
+  {
+   "ann_id": 2049642,
+   "image_id": 22755,
+   "file_name": "000000022755.jpg",
+   "category": "bus",
+   "bbox": [
+    236.39,
+    189.11,
+    139.35,
+    141.84
+   ],
+   "color": "yellow",
+   "votes": 2,
+   "captions": [
+    "A rear view mirror sitting on the side of a yellow bus.",
+    "The school bus is reflected in the rear view mirror.",
+    "The view of this round rear-view mirror is that of a school bus. ",
+    "a big yellow school bus shown through the rear view of another school bus",
+    "In a rear view mirror, a school bus can be seen."
+   ]
+  },
+  {
+   "ann_id": 155430,
+   "image_id": 321557,
+   "file_name": "000000321557.jpg",
+   "category": "motorcycle",
+   "bbox": [
+    8.63,
+    23.37,
+    513.44,
+    604.05
+   ],
+   "color": "black",
+   "votes": 2,
+   "captions": [
+    "a close up of a motorcycle parked near a building",
+    "A motorcycle that is sitting on a brick floor.",
+    "Large black motorcycle sitting next to a white building.",
+    "A black motorcycle parked on a brick walkway",
+    "A motorcycle parked next to a white building."
+   ]
+  },
+  {
+   "ann_id": 172105,
+   "image_id": 379800,
+   "file_name": "000000379800.jpg",
+   "category": "train",
+   "bbox": [
+    219.07,
+    105.69,
+    300.45,
+    312.62
+   ],
+   "color": "orange",
+   "votes": 2,
+   "captions": [
+    "An orange train engine moves down the track with one train car behind it.",
+    "An orange train is on a track near a stop sign.",
+    "Small train like structure riding down a train way.",
+    "Train engine pulling one freight car along rails",
+    "A small train that is traveling down railroad tracks."
+   ]
+  },
+  {
+   "ann_id": 366789,
+   "image_id": 60090,
+   "file_name": "000000060090.jpg",
+   "category": "train",
+   "bbox": [
+    224.33,
+    97.91,
+    270.91,
+    243.34
+   ],
+   "color": "yellow",
+   "votes": 4,
+   "captions": [
+    "A yellow commuter train parked at a train station.",
+    "A yellow train pulling into the train station",
+    "A yellow passenger train pulling up to a station.",
+    "A yellow train is pulling in to a train station.",
+    "The locomotive of a train is painted yellow."
+   ]
+  },
+  {
+   "ann_id": 394674,
+   "image_id": 426372,
+   "file_name": "000000426372.jpg",
+   "category": "truck",
+   "bbox": [
+    56.74,
+    44.72,
+    509.71,
+    364.49
+   ],
+   "color": "white",
+   "votes": 3,
+   "captions": [
+    "A white truck with a red car sitting in it's back.",
+    "A white truck with a red car on its bed.",
+    "A specialized transport truck displays a classic car.",
+    "A white truck carrying a small car in the back.",
+    "A truck is shown with another car in the back of it."
+   ]
+  },
+  {
+   "ann_id": 1798918,
+   "image_id": 174004,
+   "file_name": "000000174004.jpg",
+   "category": "truck",
+   "bbox": [
+    14.22,
+    109.04,
+    602.08,
+    265.48
+   ],
+   "color": "yellow",
+   "votes": 3,
+   "captions": [
+    "A yellow work truck parked in tall grass.",
+    "The yellow truck drives through the tall grass in the forest.",
+    "A truck is sitting in the middle of a wooded area.",
+    "A utility vehicle parked in a wild vegetated field.",
+    "A yellow truck is sitting in high grass. "
+   ]
+  },
+  {
+   "ann_id": 247983,
+   "image_id": 445834,
+   "file_name": "000000445834.jpg",
+   "category": "bus",
+   "bbox": [
+    157.37,
+    17.27,
+    397.25,
+    360.79
+   ],
+   "color": "white",
+   "votes": 2,
+   "captions": [
+    "Men climbing on board a bus that needs to be repaired.",
+    "A group of people begin boarding a touring bus.",
+    "a couple of people are getting on a white bus",
+    "Some guys are getting on a bus wearing blue.",
+    "A group of people in blue jackets boarding a long white bus."
+   ]
+  },
+  {
+   "ann_id": 167454,
+   "image_id": 269632,
+   "file_name": "000000269632.jpg",
+   "category": "bus",
+   "bbox": [
+    98.83,
+    53.73,
+    393.42,
+    307.06
+   ],
+   "color": "yellow",
+   "votes": 4,
+   "captions": [
+    "A bright yellow transit bus is making it's way down a street in the dark.",
+    "A big pretty yellow city bus in the dark.",
+    "A yellow bus that says 103 Roja on the front",
+    "a yellow bus traveling down a street at night ",
+    "a public transit bus on a city street"
+   ]
+  }
+ ]
+}

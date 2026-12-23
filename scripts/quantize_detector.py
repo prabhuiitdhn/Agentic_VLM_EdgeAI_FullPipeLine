@@ -28,12 +28,12 @@ from edgevlm.detection.preprocess import letterbox, to_nchw  # noqa: E402
 class ImageCalibrationReader(CalibrationDataReader):
     """Feeds real, letterboxed images so activation ranges match deployment preprocessing."""
 
-    def __init__(self, folder: Path, input_name: str, size: int, limit: int) -> None:
+    def __init__(self, folder: Path, input_name: str, size: int, limit: int, mode: str = "bgr255") -> None:
         files = sorted(p for p in folder.iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".bmp"})[:limit]
         if not files:
             raise SystemExit(f"No images found in {folder}")
         self._iter = iter(files)
-        self._input_name, self._size = input_name, size
+        self._input_name, self._size, self._mode = input_name, size, mode
 
     def get_next(self):
         path = next(self._iter, None)
@@ -43,7 +43,7 @@ class ImageCalibrationReader(CalibrationDataReader):
         if image is None:
             return self.get_next()
         boxed, _ = letterbox(image, self._size)
-        return {self._input_name: to_nchw(boxed)}
+        return {self._input_name: to_nchw(boxed, self._mode)}
 
 
 def main() -> int:
@@ -52,7 +52,8 @@ def main() -> int:
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--mode", choices=["static", "dynamic"], default="static")
     parser.add_argument("--calib-dir", type=Path)
-    parser.add_argument("--size", type=int, default=640)
+    parser.add_argument("--size", type=int, default=416, help="model input size (YOLOX-tiny 416, YOLOX-s 640)")
+    parser.add_argument("--preprocess", choices=["rgb01", "bgr255"], default="bgr255", help="must match the model (YOLOX = bgr255)")
     parser.add_argument("--limit", type=int, default=100)
     args = parser.parse_args()
 
@@ -66,7 +67,7 @@ def main() -> int:
         input_name = ort.InferenceSession(str(args.model), providers=["CPUExecutionProvider"]).get_inputs()[0].name
         quantize_static(
             str(args.model), str(args.out),
-            ImageCalibrationReader(args.calib_dir, input_name, args.size, args.limit),
+            ImageCalibrationReader(args.calib_dir, input_name, args.size, args.limit, args.preprocess),
             quant_format=QuantFormat.QDQ, activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8,
         )
     print(f"Wrote {args.out}  ({args.model.stat().st_size / 1e6:.1f} MB -> {args.out.stat().st_size / 1e6:.1f} MB)")

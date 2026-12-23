@@ -1,0 +1,18 @@
+# PC configuration: runs the SAME Python pipeline against ONNX Runtime instead of the Amba SDK (to test everything on the host side).
+# This proves the host logic (prompt, preprocessing, static KV window, masks, positions, decoding). It does NOT prove the compiled
+# flexibin: quantisation, operator support and NPU accuracy can only be checked on the board.
+backend: onnx_emulator
+
+paths:
+  base_dir: ""                                  # relative paths resolve against this file's folder
+  tokenizer_json: ../../models/vlm/SmolVLM-256M-Instruct/tokenizer.json
+
+emulator:
+  onnx_dir: ../../models/vlm/SmolVLM-256M-Instruct
+  vision_variant: ""                            # fp32 vision encoder (int8 / fp16 vision encoders do not run on the CPU provider)
+  embed_variant: _int8
+  decoder_variant: _q4
+  threads: 4
+
+geometry:
+  max_past: 256

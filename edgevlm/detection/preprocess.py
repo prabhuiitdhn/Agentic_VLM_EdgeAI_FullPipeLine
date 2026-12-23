@@ -35,10 +35,18 @@ def letterbox(image_bgr: np.ndarray, size: int) -> tuple[np.ndarray, LetterboxIn
     return canvas, LetterboxInfo(scale, float(left), float(top), w, h, size)
 
 
-def to_nchw(image_bgr: np.ndarray) -> np.ndarray:
-    """BGR uint8 HWC -> RGB float32 NCHW in [0,1] (what YOLO exports expect)."""
-    rgb = image_bgr[:, :, ::-1]
-    chw = np.transpose(rgb, (2, 0, 1)).astype(np.float32) / 255.0
+def to_nchw(image_bgr: np.ndarray, mode: str = "rgb01") -> np.ndarray:
+    """HWC uint8 BGR -> NCHW float32 in the layout the model was trained with.
+
+    rgb01  : RGB, scaled to [0,1]      (Ultralytics YOLOv5/v8/v11 exports)
+    bgr255 : BGR, raw 0..255 values    (YOLOX: no scaling, no channel swap)
+    """
+    if mode == "bgr255":
+        chw = np.transpose(image_bgr, (2, 0, 1)).astype(np.float32)
+    elif mode == "rgb01":
+        chw = np.transpose(image_bgr[:, :, ::-1], (2, 0, 1)).astype(np.float32) / 255.0
+    else:
+        raise ValueError(f"unknown preprocess mode '{mode}'")
     return np.ascontiguousarray(chw[None])
 
 

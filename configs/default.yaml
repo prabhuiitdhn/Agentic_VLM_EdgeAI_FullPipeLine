@@ -7,18 +7,20 @@ runtime:
   enable_mem_pattern: true
 
 detector:
-  backend: yolo_onnx                  # yolo_onnx (Python) | cpp_cli (C++ binary)
-  model_path: models/detector/yolov8n.onnx
+  backend: yolo_onnx                  # yolo_onnx (Python) | cpp_cli (C++ binary, YOLOv5/v8 layouts only)
+  # YOLOX-tiny (Apache-2.0), fetched by `python scripts/fetch_detector.py`. For better accuracy use yolox_s with input_size 640.
+  model_path: models/detector/yolox_tiny.onnx
   labels_path: null                   # null = COCO-80; or a text file, one class per line
-  input_size: 640
+  input_size: 416                     # tiny = 416, s = 640 (only used if the ONNX input shape is dynamic)
   conf_threshold: 0.25
   iou_threshold: 0.45
   max_detections: 100
-  output_format: auto                 # auto | yolov8 | yolov5 | nms_free
+  output_format: yolox                # yolox | auto | yolov8 | yolov5 | nms_free
+  preprocess: bgr255                  # yolox = bgr255 (raw 0..255 BGR); Ultralytics exports = rgb01
 
 vlm:
   backend: smolvlm_onnx
-  model_dir: D:/innovation/Staff_VLM/inference_c++/models/SmolVLM-256M-Instruct   # your local files; nothing is downloaded
+  model_dir: models/vlm/SmolVLM-256M-Instruct   # inside this project; nothing is downloaded at run time
   # Mixed precision measured on this project's CPU (docs/benchmarks): fp32 vision + int8 embed + q4 decoder
   # = 5.5x faster load, 3.5x faster decode than all-fp32, same answers. Set all three to "" for full fp32.
   variant: ""

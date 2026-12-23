@@ -33,11 +33,11 @@ Everything runs **locally on ONNX Runtime** (Python), and the detector also has 
 | Item | Status on this machine |
 |---|---|
 | Python env **Marigold** (conda) — Python 3.10, onnxruntime, opencv, pydantic, transformers, pytest | ✅ already installed, **no new env needed** |
-| SmolVLM-256M ONNX folder: `D:\innovation\Staff_VLM\inference_c++\models\SmolVLM-256M-Instruct` | ✅ present |
-| A YOLO detector `.onnx` (e.g. `yolov8n.onnx`) at `models\detector\yolov8n.onnx` | ❌ **you must add this** (step 4) |
+| SmolVLM-256M ONNX folder: `models\vlm\SmolVLM-256M-Instruct` (inside this project) | ✅ present |
+| A detector `.onnx` at `models\detector\yolox_tiny.onnx` (YOLOX-tiny, Apache-2.0) | ❌ one command fetches it (step 4) |
 | C++ build tools (CMake + a compiler) | ✅ CMake + MSVC found; ONNX Runtime & OpenCV **C++ SDKs** are needed only for the C++ binary (step 9) |
 
-No step in this project downloads anything. The VLM is loaded in offline mode (`HF_HUB_OFFLINE=1`, `local_files_only=True`).
+Only step 4 downloads anything (the detector, from the public YOLOX GitHub release). Hugging Face is not used. The VLM is loaded in offline mode (`HF_HUB_OFFLINE=1`, `local_files_only=True`).
 
 ## 1. Open a terminal in the project
 
@@ -67,20 +67,16 @@ detector model (step 4). To also **load the models and time one inference**: `py
 
 ## 4. Add the detector model (one-time)
 
-The agent needs a YOLO model exported to ONNX (YOLOv5 / v8 / v11 and “NMS-free” exports are all auto-detected).
-Export it **in a separate environment** (so you do not disturb Marigold's torch version):
+The agent uses **YOLOX** (Apache-2.0, so it is safe to ship; Ultralytics YOLOv5/v8/v11 are AGPL-3.0). One command downloads and verifies it:
 
 ```powershell
-# in some other env / Colab:
-pip install ultralytics
-yolo export model=yolov8n.pt format=onnx imgsz=640 opset=12 simplify=True
+python scripts\fetch_detector.py        # -> models\detector\yolox_tiny.onnx (416 px, ~19 MB) and yolox_s.onnx (640 px)
 ```
-Copy the resulting file to:
-```
-D:\innovation\FDE_agenticVLM\models\detector\yolov8n.onnx
-```
+
+Measured on this CPU: YOLOX-tiny ~18-22 ms per frame (ONNX Runtime). The decoder for the YOLOX output layout and the BGR 0-255 preprocessing are built in
+(`detector.output_format: yolox`, `detector.preprocess: bgr255` in `configs/default.yaml`). YOLOv5 / v8 / v11 / NMS-free exports are still auto-detected if you prefer them.
 Using a custom-trained model? Put one class name per line in a text file and set `detector.labels_path` in the config.
-Run `python -m edgevlm doctor` again — it should now say `READY`.
+Run `python -m edgevlm doctor` again: it should now say `READY`.
 
 ## 5. Test the VLM alone (works today, no detector needed)
 
@@ -192,7 +188,7 @@ blockgram.drawio   8-page diagram set (regenerate with: python scripts\make_bloc
 
 | Symptom | Cause / fix |
 |---|---|
-| `ONNX model not found ... yolov8n.onnx` | Step 4: add the detector model. |
+| `ONNX model not found ... yolox_tiny.onnx` | Step 4: `python scripts\fetch_detector.py`. |
 | `Cannot infer YOLO layout: 84 channels but the label list has N classes` | `labels_path` does not match the model's class count. |
 | `Image-token mismatch` | `vlm.image_splitting` / preprocessor config differs from the exported model. Keep `image_splitting: false`. |
 | `NOT_IMPLEMENTED ... ConvInteger` or `Exception during initialization` for a VLM file | You picked a quantised **vision** encoder the CPU provider cannot run (`_int8`, `_fp16`, `_q4f16`). Use `vision_variant: ""` (or `_q4`). |

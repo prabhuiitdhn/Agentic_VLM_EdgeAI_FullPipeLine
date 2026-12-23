@@ -1,21 +1,20 @@
-"""Integration tests against YOUR real SmolVLM-256M ONNX files (skipped automatically if absent).
+"""Integration tests against the REAL SmolVLM-256M ONNX files in models/vlm (skipped automatically if absent).
 
-The detector is a scripted test double here only because no detector weights are on disk;
-the VLM, the ONNX Runtime generation loop, the processor and the agent are all real.
+The detector is a scripted test double in THIS file so VLM behaviour is tested in isolation;
+tests/test_real_detector.py exercises the real YOLOX model.
 """
 import warnings
-from pathlib import Path
 
 import numpy as np
 import pytest
 
 from doubles import MockDetector
 from conftest import det
-from edgevlm.core.config import load_config
+from edgevlm.core.config import PROJECT_ROOT, load_config
 from edgevlm.detection.coco import COCO80
 from edgevlm.pipeline.factory import build_app
 
-MODEL_DIR = Path("D:/innovation/Staff_VLM/inference_c++/models/SmolVLM-256M-Instruct")
+MODEL_DIR = PROJECT_ROOT / "models" / "vlm" / "SmolVLM-256M-Instruct"
 pytestmark = pytest.mark.skipif(not (MODEL_DIR / "onnx" / "decoder_model_merged.onnx").exists(),
                                 reason="real SmolVLM files not found")
 

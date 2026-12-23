@@ -1,0 +1,10 @@
+{
+  "detector": {
+    "n": 8,
+    "ms": 35.9,
+    "labels": [
+      "boat",
+      "person"
+    ]
+  }
+}

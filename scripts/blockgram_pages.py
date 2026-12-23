@@ -327,7 +327,7 @@ def page5() -> Page:
         ("Gives object locations (boxes)", [(G, "✔ Yes — box, class, score"), (B, "✘ No — free text only"), (G, "✔ Yes"), (G, "✔ Yes, plus position words computed from the box (free)")]),
         ("Describes attributes (colour, condition…)", [(B, "✘ Class label only"), (M, "◐ Whole-scene caption; per-object detail is weak"), (G, "✔ Per-object answers"), (G, "✔ Per-object, only the aspects the user asked for")]),
         ("Objects outside the detector vocabulary", [(B, "✘ Cannot see them"), (G, "✔ Can answer about anything (no box)"), (B, "✘ Same as A"), (M, "◐ Falls back to a whole-image VLM question (text, no box)")]),
-        ("Latency per request (CPU, measured)", [(G, "✔ Lowest — detector only (YOLO latency not yet measured here)"), (M, "◐ One VLM call: vision ≈ 1.1 s + tokens ≈ 1.3–1.9 s"), (B, "✘ N objects × ≈ 1.2–1.5 s: grows with the scene"), (M, "◐ Detector + k objects × ≈ 1.2–1.5 s; k is capped")]),
+        ("Latency per request (CPU, measured)", [(G, "✔ Lowest — detector only (YOLOX-tiny ≈ 18–22 ms measured)"), (M, "◐ One VLM call: vision ≈ 1.1 s + tokens ≈ 1.3–1.9 s"), (B, "✘ N objects × ≈ 1.2–1.5 s: grows with the scene"), (M, "◐ Detector + k objects × ≈ 1.2–1.5 s; k is capped")]),
         ("Control over VLM cost", [(G, "✔ No VLM at all"), (B, "✘ No knobs: whole image every time"), (B, "✘ Every box costs a VLM visit"), (G, "✔ top-k · call budget · memory · tracker · time budget")]),
         ("Recovers when nothing is found", [(B, "✘ Returns an empty list"), (M, "◐ Always answers — may hallucinate"), (B, "✘ Returns an empty list"), (G, "✔ lower conf → tiled → VLM scene → graceful finish")]),
         ("Explainability / audit trail", [(M, "◐ Scores and boxes"), (B, "✘ Opaque text"), (M, "◐ Boxes + answers, no decisions"), (G, "✔ Full agent trace: step, thought, observation, ms")]),
@@ -345,7 +345,7 @@ def page5() -> Page:
     for (k, x, _, _), txt in zip(cols, ["Fixed classes, hard real-time, no language needed", "One-off questions about a whole picture",
                                         "Few objects, fixed questions, no budget pressure", "Prompt-driven requests on limited compute where auditability and recovery matter"]):
         p.box(f"bw{k}", x, y, 320, 78, txt, "blue" if k != "D" else "orange", size=12, head=False, bold_all=True)
-    p.text("note", 40, y + 90, 1620, 36, "Latency figures: this project's measurements on an i7-11850H CPU (docs/BENCHMARKS.md). Detector-only latency is NOT measured yet (no YOLO weights on this machine) — do not quote a number for it.", size=11, color="#555555")
+    p.text("note", 40, y + 90, 1620, 36, "Latency figures: this project's measurements on an i7-11850H CPU (docs/BENCHMARKS.md). Detector-only latency: YOLOX-tiny ≈ 18–22 ms per frame on the same CPU (measured; 15 people found in image_1).", size=11, color="#555555")
     return p
 
 
@@ -443,7 +443,7 @@ def page7() -> Page:
             p.box(f"r{n}{x}", x, y, w, 54, sym, k, size=22, head=False, bold_all=True)
 
     p.panel("gap", 40, 868, 800, 250, "GAPS TO CLOSE IN ~4 WEEKS (highest hiring signal first)")
-    p.box("gapb", 60, 912, 760, 192, "1 · Run a REAL YOLO model: latency per stage + INT8 vs FP32 agreement\n"
+    p.box("gapb", 60, 912, 760, 192, "1 · DONE: real YOLOX-tiny measured (≈ 18–22 ms). Open: INT8 vs FP32 agreement, YOLOX decode in C++\n"
           "2 · Build the C++ binary and benchmark it against Python\n"
           "3 · One real device run (Raspberry Pi or Jetson) with the same table\n"
           "4 · A small public labelled set → accuracy per question type\n"

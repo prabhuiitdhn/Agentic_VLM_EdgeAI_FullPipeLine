@@ -1,0 +1,37 @@
+# Multi-agent mixture of experts. Paths: "" = auto-detect the SmolVLM folder (project models/vlm first, then Staff_VLM).
+vlm_model_dir: ""
+
+# Real open-source evaluation data. Hugging Face is NOT used (source "huggingface" is refused unless allow_huggingface is true).
+dataset:
+  source: coco_captions        # coco_captions (COCO val2017 images + boxes, colour from human captions) | local_folder | huggingface (disabled)
+  allow_huggingface: false
+  cache_dir: ""                # "" = env MAMOE_DATA_CACHE, else ~/mamoe_data_cache  (big downloads + images, outside the repository)
+  sample_file: data/coco_sample/sample.json
+  n_samples: 100
+  seed: 0
+  categories: [car, bus, truck, motorcycle, bicycle, boat, airplane, train]
+  min_box_px: 48
+  min_caption_votes: 2
+
+routing:
+  mode: topk            # topk (sparse MoE) | dense (everyone competent answers) | single:<expert name>
+  k: 2                  # experts awarded per job in topk mode
+  cost_lambda: 0.3      # penalise slow experts: score = competence / (1 + lambda * seconds)
+
+aggregation:
+  accept_agreement: 0.6    # consensus needed to skip the debate (2-of-3 equal experts = 0.67 passes, 1-vs-1 = 0.5 fails)
+  min_confidence: 0.45     # weighted mean expert confidence needed to skip the debate
+  max_debate_rounds: 2     # 0 none | 1 escalate | 2 escalate then forced choice
+
+reliability:
+  strength: 4              # gate prior strength; 1e9 freezes the gate (no online learning)
+
+experts:
+  # Both neural experts use the SAME quantised model (config B, the measured best on CPU: fp32 vision + int8 embed + q4 decoder;
+  # the int8/fp16 vision encoders do not run on the CPU provider). Same precision on purpose: the only things that differ are
+  # the prompt wording and the crop each expert sees, so any benefit of the mixture is easy to attribute.
+  - {name: vlm_fast, kind: vlm, vision_variant: "", embed_variant: _int8, decoder_variant: _q4, style: standard, padding: 0.0}
+  - {name: vlm_alt, kind: vlm, vision_variant: "", embed_variant: _int8, decoder_variant: _q4, style: alt, padding: 0.1}
+  # Classical experts: no neural net, independent error source, nearly free.
+  - {name: pixel, kind: pixel}
+  - {name: geometry, kind: geometry}

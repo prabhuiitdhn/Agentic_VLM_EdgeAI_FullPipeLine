@@ -65,10 +65,10 @@ class YoloOnnxDetector(Detector):
         conf = self._cfg.conf_threshold if conf_threshold is None else conf_threshold
         with self._profiler.stage("det.preprocess"):
             boxed, info = letterbox(image, self._size)
-            tensor = to_nchw(boxed)
+            tensor = to_nchw(boxed, self._cfg.preprocess)
         raw = self._session.run({self._input_name: tensor})[0]
         with self._profiler.stage("det.postprocess"):
-            boxes, scores, class_ids = decode_yolo(raw, len(self._labels), conf, self._cfg.output_format)
+            boxes, scores, class_ids = decode_yolo(raw, len(self._labels), conf, self._cfg.output_format, self._size)
             if classes is not None:
                 wanted = {self._labels.index(c) for c in classes if c in self._labels}
                 mask = np.isin(class_ids, list(wanted))

@@ -1,0 +1,62 @@
+# Board configuration for amba_vlm (Python port of the Amba flexibin VLM wrapper).
+# Every value that depends on YOUR board / SDK / compiled flexibins is here. Nothing from the SDK is stored in this repository.
+# Precedence for paths: environment variable > set_paths() > this file.
+#   AMBA_SDK_ROOT, VLM_FLEXIBIN_VISION / _EMBED / _DECODER, VLM_TOKENIZER_JSON, AMBA_VLM_BACKEND (sdk | onnx_emulator | auto), AMBA_VLM_CONFIG
+
+backend: auto                 # auto = SDK if its Python binding imports, else the PC emulator (reported loudly)
+
+sdk:
+  root: ""                    # <-- SET: SDK install dir on the board (or export AMBA_SDK_ROOT)
+  python_paths: ["{root}/python"]            # <-- SET: folder(s) that contain the SDK's Python binding ({root} is expanded)
+  preload_libs: []                           # shared libraries to dlopen before importing the binding, e.g. ["{root}/lib/libambaflexi.so"]
+  python_module: amba_flexi                  # <-- SET: importable module name of the binding
+  class_name: AmbaFlexi                      # flexidag object class (dotted allowed, e.g. afi.AmbaFlexi)
+  cfg_class_name: AmbaFlexiCfg
+  run_mode_owner: flexidag_trigger_type_t    # object owning the trigger enum (dotted allowed, e.g. afi.flexidag_trigger_type_t)
+  run_mode: FD_TGR_MODE_BLOCK
+  run_mode_fallback_value: null              # integer to use if the enum is not exposed
+  api:
+    init: AmbaFlexiInit
+    run: AmbaFlexiRun
+    get_input: AmbaFlexiGetNnInputBufInfo
+    get_output: AmbaFlexiGetNnOutputBufInfo
+    buffer_attr: pBuffer
+    cache_clean_before_run: ""               # optional hooks, only if your SDK needs explicit CMA cache maintenance
+    cache_invalidate_after_run: ""
+  cfg_fields:
+    batch_size: batchSize_requested
+    alloc_input: alloc_input
+    flexibin_path: flexibin_path
+    comp_name: comp_name
+  success_code: 0
+
+paths:                        # <-- SET: where the compiled flexibins and tokenizer are on the board
+  base_dir: ""
+  vision_flexibin: /mnt/sd/vlm/vision_encoder.flexibin
+  embed_flexibin: /mnt/sd/vlm/embed_tokens.flexibin
+  decoder_flexibin: /mnt/sd/vlm/decoder_model_merged.flexibin
+  tokenizer_json: /mnt/sd/vlm/tokenizer.json
+
+geometry:                     # must match how the flexibins were compiled (scripts: onnx_to_flexibin/onnx_to_flexibin.sh)
+  image_size: 512
+  image_tokens: 64
+  hidden: 576
+  vocab: 49280
+  layers: 30
+  kv_heads: 3
+  head_dim: 64
+  max_past: 256               # static KV window: prompt (~86) + generated tokens must fit
+  present_is_full_cache: true # present.* = [1,kv,max_past+1,hd]
+  kv_layout: right_padded     # MEASURED on the ONNX graphs in models/ (see docs/KV_LAYOUT_FINDING.md). Verify on the board: dump present.0.key after
+                              # step 0; non-zero row at slot 0 = right_padded. Use left_padded only if your flexibin graph was rewritten that way.
+
+dtypes:                       # the conversion script exposes int32 inputs (the ADK data format has no int64)
+  token_id: int32
+  mask: int32
+  position: int32
+
+generation:
+  max_new_tokens: 64
+
+severity:                     # latency numbers are PLACEHOLDERS: replace with board measurements (python -m amba_vlm run prints them)
+  latency: {vision_ms: 100.0, decoder_step_ms: 15.0, embed_ms: 2.0, ema: 0.3}

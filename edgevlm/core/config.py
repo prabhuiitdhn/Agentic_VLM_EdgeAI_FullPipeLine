@@ -32,19 +32,20 @@ class RuntimeConfig(_Strict):
 
 class DetectorConfig(_Strict):
     backend: str = "yolo_onnx"
-    model_path: str = "models/detector/yolov8n.onnx"
+    model_path: str = "models/detector/yolox_tiny.onnx"
     labels_path: Optional[str] = None  # None -> COCO-80
-    input_size: int = 640  # used only if the ONNX input shape is dynamic
+    input_size: int = 416  # used only if the ONNX input shape is dynamic
     conf_threshold: float = Field(0.25, ge=0, le=1)
     iou_threshold: float = Field(0.45, ge=0, le=1)
     max_detections: int = 100
-    output_format: Literal["auto", "yolov8", "yolov5", "nms_free"] = "auto"
+    output_format: Literal["auto", "yolov8", "yolov5", "nms_free", "yolox"] = "yolox"
+    preprocess: Literal["rgb01", "bgr255"] = "bgr255"  # YOLOX = bgr255; Ultralytics YOLOv5/v8 = rgb01
     cpp_executable: Optional[str] = None  # for backend: cpp_cli
 
 
 class VLMConfig(_Strict):
     backend: str = "smolvlm_onnx"
-    model_dir: str = "D:/innovation/Staff_VLM/inference_c++/models/SmolVLM-256M-Instruct"
+    model_dir: str = "models/vlm/SmolVLM-256M-Instruct"  # inside this project (resolved against the project root)
     # Suffix of the ONNX files inside <model_dir>/onnx/: "", "_fp16", "_int8", "_q4", "_q4f16", "_bnb4", ...
     # `variant` applies to all three parts; the *_variant fields override one part.
     # On the CPU provider the int8/fp16 VISION encoders do not run (ConvInteger / fp16 ops), q4 does.

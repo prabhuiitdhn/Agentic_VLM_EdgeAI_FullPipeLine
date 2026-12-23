@@ -1,0 +1,8 @@
+[
+  {"label": "person", "bbox": [205, 60, 330, 358]},
+  {"label": "person", "bbox": [113, 98, 183, 270]},
+  {"label": "person", "bbox": [385, 72, 445, 262]},
+  {"label": "person", "bbox": [463, 92, 503, 205]},
+  {"label": "truck", "bbox": [665, 68, 768, 140]},
+  {"label": "car", "bbox": [622, 78, 676, 127]}
+]

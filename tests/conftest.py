@@ -15,7 +15,9 @@ def fake_model(tmp_path_factory) -> Path:
 
 @pytest.fixture()
 def config(fake_model) -> AppConfig:
-    return load_config(None, {"detector": {"model_path": str(fake_model)}})
+    # the synthetic test graph imitates a YOLOv8 export, so say so explicitly (the product default is YOLOX)
+    return load_config(None, {"detector": {"model_path": str(fake_model), "output_format": "yolov8",
+                                           "preprocess": "rgb01", "input_size": 640}})
 
 
 def det(label: str, score: float, box=(10, 10, 110, 110), class_id: int = 0) -> Detection:

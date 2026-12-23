@@ -72,13 +72,49 @@ def _to_rows(output: np.ndarray, num_classes: int) -> np.ndarray:
     return arr
 
 
+def _yolox_grids(size: int, strides: tuple[int, ...] = (8, 16, 32)) -> tuple[np.ndarray, np.ndarray]:
+    """Cell offsets and strides of YOLOX's three detection heads, flattened in the same order as the model output."""
+    grids, strd = [], []
+    for s in strides:
+        n = size // s
+        yv, xv = np.meshgrid(np.arange(n), np.arange(n), indexing="ij")
+        g = np.stack((xv, yv), axis=2).reshape(-1, 2)
+        grids.append(g)
+        strd.append(np.full((g.shape[0], 1), s))
+    return np.concatenate(grids).astype(np.float32), np.concatenate(strd).astype(np.float32)
+
+
+def decode_yolox(output: np.ndarray, num_classes: int, conf_threshold: float, input_size: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """YOLOX raw output (1, N, 5+nc): xy are offsets inside a grid cell and wh are log-scales, so
+    centre = (xy + cell) * stride and size = exp(wh) * stride; score = objectness * class score."""
+    arr = np.squeeze(output, axis=0).astype(np.float32, copy=False)
+    grid, stride = _yolox_grids(input_size)
+    if arr.shape[0] != grid.shape[0] or arr.shape[1] != 5 + num_classes:
+        raise DetectorError(
+            f"YOLOX output {arr.shape} does not match input size {input_size} (expected {grid.shape[0]} anchors) and "
+            f"{num_classes} classes (expected {5 + num_classes} channels). Check detector.input_size and labels_path.")
+    xy = (arr[:, :2] + grid) * stride
+    wh = np.exp(arr[:, 2:4]) * stride
+    cls_scores = arr[:, 5:]
+    class_ids = cls_scores.argmax(axis=1)
+    scores = arr[:, 4] * cls_scores[np.arange(arr.shape[0]), class_ids]
+    keep = scores >= conf_threshold
+    boxes = _xywh_to_xyxy(np.concatenate([xy[keep], wh[keep]], axis=1))
+    return boxes, scores[keep], class_ids[keep]
+
+
 def decode_yolo(
     output: np.ndarray,
     num_classes: int,
     conf_threshold: float,
     output_format: str = "auto",
+    input_size: int | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Return (boxes_xyxy [K,4] in model-input pixels, scores [K], class_ids [K]) above threshold."""
+    if output_format == "yolox":
+        if input_size is None:
+            raise DetectorError("output_format 'yolox' needs the model input size to rebuild the grid.")
+        return decode_yolox(output, num_classes, conf_threshold, input_size)
     arr = _to_rows(output, num_classes).astype(np.float32, copy=False)
     channels = arr.shape[1]
 

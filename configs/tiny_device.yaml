@@ -9,14 +9,16 @@ runtime:
 
 detector:
   backend: yolo_onnx
-  model_path: models/detector/yolov8n_int8.onnx   # produce with scripts/quantize_detector.py
-  input_size: 320                                  # only used if the ONNX input is dynamic
+  model_path: models/detector/yolox_tiny.onnx     # 19 MB, 416x416; produce an INT8 version with scripts/quantize_detector.py --preprocess bgr255
+  input_size: 416
   conf_threshold: 0.30
   iou_threshold: 0.45
+  output_format: yolox
+  preprocess: bgr255
 
 vlm:
   backend: smolvlm_onnx
-  model_dir: D:/innovation/Staff_VLM/inference_c++/models/SmolVLM-256M-Instruct
+  model_dir: models/vlm/SmolVLM-256M-Instruct
   variant: ""
   vision_variant: ""         # q4/int8/fp16 vision encoders were slower or unsupported on the CPU provider (measured)
   embed_variant: "_int8"
